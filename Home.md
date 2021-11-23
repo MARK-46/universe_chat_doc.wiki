@@ -3,6 +3,8 @@
     + [Client-side Emitter](#-client-side-emitter)
     + [Example using in Kotlin](#-example-using-in-kotlin)
 + [HTTP APIs](#http-apis)
+    + [Get a list of notifications.](#-get-a-list-of-notifications)
+    + [Send push notifications to all users](#-send-push-notifications-to-all-users-if-has-access)
     + [Get a list of available rooms.](#-get-a-list-of-available-rooms)
     + [Make this request to subscribe a global public room.](#-make-this-request-to-subscribe-a-global-public-room)
     + [Make this request to join a room.](#-make-this-request-to-join-a-room)
@@ -16,6 +18,7 @@
 + [For PHP](#private-apis)
     + [To insert/update/delete a users.](#-to-insertupdatedelete-a-users)
     + [To insert/update/delete a rooms.](#-to-insertupdatedelete-a-rooms)
+    + [SOS Notification](#-sos-notification-signal_sos)
 - - - 
 
 # SocketIO
@@ -229,6 +232,25 @@ For make request you need to add three headers.
                                 USER_ID_2 - This is the user_id of your interlocutor
 
 - - - 
+
+#### # Get a list of notifications.
+```log
+Method: GET  | Url: http://185.177.105.151:1998/api/notifications
+```
+- - - 
+
+#### # Send push notifications to all users (if has access).
+FormData Fields:
++ **notification_title** - Required/String.
++ **notification_content** - Required/String.
+```log
+Method: POST | Url: http://185.177.105.151:1998/api/push-notifications
+Exmple Body:
+    notification_title:text...
+    notification_content:text...
+```
+- - - 
+
 
 #### # Get a list of available rooms.
 Query Parameters:
@@ -445,6 +467,28 @@ Exmple Body:
             {
                 // data
             }
+        ]
+    }
+```
+
+- - - 
+
+#### # SOS Notification (**SIGNAL_SOS**)
+
+```log
+Method: POST | Url: http://185.177.105.151:1998/api/update/:secret_key/notify
+Headers:
+    Content-Type: application/json
+```
+
+Exmple Body:
+```jsonc
+    {
+        "users": [
+            {
+                "user_id": 1211,
+                "body":  {.......}
+            },
         ]
     }
 ```
