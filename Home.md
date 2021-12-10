@@ -75,8 +75,6 @@ ws://185.177.105.151:1998?_=0013bbbcf2f21b30709ea4c186...
             - This is triggered when clients are liked existing messages.
         + **SIGNAL_R_COUNTER = 17**
             - This is triggered when clients are sent a new message in PUBLIC_GROUP or when You sent a [emit with SIGNAL_R_COUNTER](#-client-side-emitter).
-        + **SIGNAL_N_SET_READ= 18**
-            - Only emit a signal code to mark notifications as read.
 + **connect_error**
     - This is received if an error occurred while connecting to the server.
 + **disconnect**
@@ -104,7 +102,7 @@ ws://185.177.105.151:1998?_=0013bbbcf2f21b30709ea4c186...
 + **SIGNAL_R_COUNTER**
     - 1 argument is: 17
     + 2 argument is: { "forum_id": 1 }
-+ **SIGNAL_N_SET_READ**
++ **SIGNAL_N_SET_READ**      // Only emit a signal code to mark notifications as read.
     - 1 argument is: 18
     + 2 argument is: { "notify_id": 1 }
 
