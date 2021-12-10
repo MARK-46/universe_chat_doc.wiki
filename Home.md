@@ -136,6 +136,8 @@ class SignalerSocketClient() {
         const val SIGNAL_R_UPDATE_MEMBERS = 14
         const val SIGNAL_SOS = 15
         const val SIGNAL_M_LIKED = 16
+        const val SIGNAL_R_COUNTER = 17
+        const val SIGNAL_N_SET_READ = 18
     }
 
     private val options = IO.Options()
@@ -174,8 +176,9 @@ class SignalerSocketClient() {
                     SIGNAL_M_RECEIVED       -> { /* ...code... */ }
                     SIGNAL_NOTIFICATION     -> { /* ...code... */ }
                     SIGNAL_R_UPDATE_MEMBERS -> { /* ...code... */ }
-                    SIGNAL_SOS              -> { /* ...code... */ }
                     SIGNAL_M_LIKED          -> { /* ...code... */ }
+                    SIGNAL_SOS              -> { /* ...code... */ }
+                    SIGNAL_R_COUNTER        -> { /* ...code... */ }
                 }
             }
         }
@@ -215,6 +218,18 @@ class SignalerSocketClient() {
         signalData.put("like_message_id", message_id)
         signalData.put("like_is_liked", is_liked)
         signal(SIGNAL_M_LIKED, signalData);
+    }
+
+    fun sendNotificationToRead(notify_id: Int) {
+        val signalData = JSONObject()
+        signalData.put("notify_id", notify_id)
+        signal(SIGNAL_N_SET_READ , signalData);
+    }
+
+    fun sendToGetRoomCounter(forum_id: Int) {
+        val signalData = JSONObject()
+        signalData.put("forum_id", forum_id)
+        signal(SIGNAL_R_COUNTER, signalData);
     }
 }
 
