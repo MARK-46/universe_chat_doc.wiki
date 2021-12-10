@@ -322,12 +322,14 @@ Method: GET  | Url: http://185.177.105.151:1998/api/rooms/:room_key/members/list
 #### # Get room messages by parameters limit and skip.
 Parameters:
 + **room_key** - Required/String.
++ **message_id** - NoRequired/Number. If you add a specific message_id, you only get the specific message with replies.
 
 Query Parameters:
 + **limit** - No Required/Number. Used to specify the maximum number of results to be returned
 + **skip** - No Required/Number. Gets or sets the number of search results to skip.
 ```log
 Method: GET  | Url: http://185.177.105.151:1998/api/rooms/:room_key/messages/list?limit=10&skip=0
+Method: GET  | Url: http://136.244.117.119:1998/api/rooms/:room_key/messages/:message_id/list
 ```
 - - - 
 
