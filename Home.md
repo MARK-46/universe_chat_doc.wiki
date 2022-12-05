@@ -15,6 +15,7 @@
     + [To add a new or edit an existing room.](#-to-add-a-new-or-edit-an-existing-room-if-has-access)
     + [To add a new or edit an existing message.](#-to-add-a-new-or-edit-an-existing-message-if-has-access)
     + [To delete a room or room message.](#-to-delete-a-room-or-room-message-if-has-access)
+    + [BanList](#-banlist)
 + [For PHP](#private-apis)
     + [To insert/update/delete a users.](#-to-insertupdatedelete-a-users)
     + [To insert/update/delete a rooms.](#-to-insertupdatedelete-a-rooms)
@@ -278,7 +279,7 @@ FormData Fields:
 + **notification_content** - Required/String.
 ```log
 Method: POST | Url: http://185.177.105.151:1998/api/push-notifications
-Exmple Body:
+Example Body:
     notification_title:text...
     notification_content:text...
 ```
@@ -372,7 +373,7 @@ FormData Fields:
 ```log
 Method: POST | Url: http://185.177.105.151:1998/api/rooms/create
 Method: POST | Url: http://185.177.105.151:1998/api/rooms/:room_key/update
-Exmple Body:
+Example Body:
     room_name:MyRoom
     room_type:1
     
@@ -405,7 +406,7 @@ FormData Fields:
 ```log
 Method: POST | Url: http://185.177.105.151:1998/api/rooms/:room_key/messages/send
 Method: POST | Url: http://185.177.105.151:1998/api/rooms/:room_key/messages/:message_id/update
-Exmple Body:
+Example Body:
     message_content:Hello Chat!
     message_type:1
     message_mention_options:[{"test": "text"}]
@@ -427,6 +428,20 @@ Method: POST | Url: http://185.177.105.151:1998/api/rooms/:room_key/delete
 Method: POST | Url: http://185.177.105.151:1998/api/rooms/:room_key/messages/:message_id/delete
 ```
 
+- - - 
+
+#### # BanList
+```log
+Method: GET  | Url: http://185.177.105.151:1998/api/banlist
+Method: POST | Url: http://185.177.105.151:1998/api/banlist/ban
+Example Body:
+    user_id:54
+    reason:text...
+Method: POST | Url: http://185.177.105.151:1998/api/banlist/unban
+Example Body:
+    user_id:54
+```
+
 - - -
 
 # Private APIs
@@ -438,7 +453,7 @@ Headers:
     Content-Type: application/json
 ```
 
-Exmple Body(insert users):
+Example Body(insert users):
 ```jsonc
     {
         "type": 1, // insert
@@ -455,7 +470,7 @@ Exmple Body(insert users):
         ]
     }
 ```
-Exmple Body(update users):
+Example Body(update users):
 ```jsonc
     {
         "type": 2, // update
@@ -472,7 +487,7 @@ Exmple Body(update users):
         ]
     }
 ```
-Exmple Body(delete users):
+Example Body(delete users):
 ```jsonc
     {
         "type": 3, // for delete
@@ -494,7 +509,7 @@ Headers:
     Content-Type: application/json
 ```
 
-Exmple Body:
+Example Body:
 ```jsonc
     {
         "type": 1, // 1 - insert / 2 - update / 3 - delete
@@ -516,7 +531,7 @@ Headers:
     Content-Type: application/json
 ```
 
-Exmple Body:
+Example Body:
 ```jsonc
     {
         "users": [
